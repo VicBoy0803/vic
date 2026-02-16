@@ -1,0 +1,16 @@
+{
+  "totalOrders": 3,
+  "totalRevenue": 574000,
+  "pendingOrders": 1,
+  "totalVisitors": 1240,
+  "conversionRate": 3.8,
+  "topProducts": ["p1", "p4", "p2"],
+  "monthlySales": [
+    { "month": "Sep", "revenue": 120000 },
+    { "month": "Oct", "revenue": 185000 },
+    { "month": "Nov", "revenue": 210000 },
+    { "month": "Dec", "revenue": 390000 },
+    { "month": "Jan", "revenue": 275000 },
+    { "month": "Fév", "revenue": 574000 }
+  ]
+}

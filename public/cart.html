@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Panier — Boutique Gold & Lux</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .cart-page { max-width: 1100px; margin: 0 auto; padding: 120px 2rem 5rem; }
+    .cart-page-grid { display: grid; grid-template-columns: 1fr 360px; gap: 2rem; }
+    @media (max-width: 900px) { .cart-page-grid { grid-template-columns: 1fr; } }
+
+    .cart-section-title {
+      font-family: var(--font-display); font-size: 1.8rem; font-weight: 600;
+      margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px;
+    }
+    .cart-section-title i { color: var(--gold); font-size: 1.4rem; }
+
+    .cart-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    .full-cart-item {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem;
+      display: flex; gap: 1.25rem; align-items: center;
+      transition: var(--transition);
+    }
+    .full-cart-item:hover { border-color: var(--border-hover); }
+
+    .full-cart-img {
+      width: 90px; height: 90px; border-radius: 10px;
+      object-fit: cover; flex-shrink: 0;
+    }
+    .full-cart-info { flex: 1; }
+    .full-cart-cat {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 4px;
+    }
+    .full-cart-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .full-cart-unit { font-size: 0.78rem; color: var(--text-secondary); }
+
+    .full-cart-qty {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .qty-btn {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--text-primary); cursor: pointer; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+    }
+    .qty-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .qty-num { font-size: 1rem; font-weight: 600; min-width: 24px; text-align: center; }
+
+    .full-cart-price {
+      font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+      background: var(--gold-gradient); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+      min-width: 130px; text-align: right;
+    }
+
+    .remove-btn {
+      background: transparent; border: none; color: var(--text-muted);
+      cursor: pointer; font-size: 0.9rem; padding: 6px; transition: var(--transition);
+    }
+    .remove-btn:hover { color: #E74C3C; }
+
+    /* Summary */
+    .summary-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.75rem;
+      position: sticky; top: 90px;
+    }
+    .summary-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; margin-bottom: 1.5rem; }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.65rem 0; border-bottom: 1px solid var(--border);
+      font-size: 0.875rem; color: var(--text-secondary);
+    }
+    .summary-row:last-of-type { border-bottom: none; }
+    .summary-total {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 0;
+    }
+    .total-text { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
+    .total-price {
+      font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+      background: var(--gold-gradient); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .promo-input-wrap { display: flex; gap: 8px; margin: 1rem 0; }
+    .promo-input {
+      flex: 1; padding: 10px 14px; background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: 50px;
+      color: var(--text-primary); font-family: var(--font-body);
+      font-size: 0.8rem; outline: none; transition: var(--transition);
+    }
+    .promo-input:focus { border-color: var(--gold); }
+    .promo-btn {
+      padding: 10px 16px; background: var(--gold-gradient); border: none;
+      border-radius: 50px; cursor: pointer; font-family: var(--font-body);
+      font-size: 0.78rem; font-weight: 700; color: #0A0A0A; transition: var(--transition);
+    }
+    .promo-btn:hover { transform: scale(1.05); }
+
+    /* Checkout form */
+    .delivery-form { margin-top: 2rem; }
+    .delivery-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; margin-bottom: 1.25rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 6px; }
+    .form-input {
+      width: 100%; padding: 12px 16px; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      color: var(--text-primary); font-family: var(--font-body);
+      font-size: 0.875rem; outline: none; transition: var(--transition);
+    }
+    .form-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-glow); }
+    .form-input::placeholder { color: var(--text-muted); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    .contact-btns { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+    .btn-wa {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px; background: #25D366; border-radius: 50px; border: none;
+      color: white; font-family: var(--font-body); font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; transition: var(--transition);
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,211,102,0.4); }
+    .btn-msg {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px; background: linear-gradient(135deg, #0084ff, #00c6ff);
+      border-radius: 50px; border: none; color: white;
+      font-family: var(--font-body); font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; transition: var(--transition);
+    }
+    .btn-msg:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,132,255,0.4); }
+
+    .trust-badge {
+      display: flex; align-items: center; gap: 8px; padding: 0.75rem;
+      background: var(--bg-surface); border-radius: var(--radius);
+      font-size: 0.75rem; color: var(--text-secondary); margin-top: 1rem;
+    }
+    .trust-badge i { color: var(--gold); }
+
+    .empty-cart {
+      text-align: center; padding: 6rem 2rem;
+      grid-column: 1/-1;
+    }
+    .empty-cart i { font-size: 4rem; color: var(--border); display: block; margin-bottom: 1.5rem; }
+    .empty-cart h2 { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 1rem; }
+    .empty-cart p { color: var(--text-secondary); margin-bottom: 2rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark">G</div>
+      <span class="logo-text gold-text">Gold & Lux</span>
+    </a>
+    <div class="nav-actions" style="margin-left:auto">
+      <button class="nav-btn" onclick="toggleTheme()" id="themeBtn"><i class="fa fa-moon"></i></button>
+      <a href="index.html" class="nav-btn" style="text-decoration:none"><i class="fa fa-store"></i></a>
+    </div>
+  </nav>
+
+  <div class="cart-page">
+    <div id="cartContent"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('glux_cart') || '[]');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      render();
+      initTheme();
+      window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+      });
+    });
+
+    function render() {
+      const el = document.getElementById('cartContent');
+      if (!cart.length) {
+        el.innerHTML = `
+          <div class="empty-cart">
+            <i class="fa fa-shopping-bag"></i>
+            <h2>Votre Panier est <span class="gold-text">Vide</span></h2>
+            <p>Découvrez notre collection de produits de luxe et ajoutez vos favoris.</p>
+            <a href="index.html" class="btn-gold" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:var(--gold-gradient);color:#0A0A0A;border-radius:50px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;font-size:0.875rem">
+              <i class="fa fa-gem"></i> Découvrir la Collection
+            </a>
+          </div>
+        `;
+        return;
+      }
+      const subtotal = cart.reduce((s,c) => s + c.price * c.qty, 0);
+      const shipping = subtotal >= 50000 ? 0 : 3500;
+      const total = subtotal + shipping;
+      const itemSummary = cart.map(c => `• ${c.name} x${c.qty} = ${(c.price*c.qty).toLocaleString('fr-FR')} FCFA`).join('\n');
+      const waMsg = encodeURIComponent(`Bonjour ! Je voudrais passer une commande :\n\n${itemSummary}\n\nSous-total : ${subtotal.toLocaleString('fr-FR')} FCFA\nLivraison : ${shipping ? shipping.toLocaleString('fr-FR') : 'GRATUITE'} FCFA\nTOTAL : ${total.toLocaleString('fr-FR')} FCFA\n\nMerci de me confirmer les détails 🙏`);
+
+      el.innerHTML = `
+        <h1 class="cart-section-title"><i class="fa fa-shopping-bag"></i> Mon Panier <span style="font-family:var(--font-body);font-size:1rem;color:var(--text-secondary);font-weight:400">(${cart.reduce((s,c)=>s+c.qty,0)} article${cart.length>1?'s':''})</span></h1>
+        <div class="cart-page-grid">
+          <!-- Items -->
+          <div>
+            <div class="cart-list">
+              ${cart.map(c => `
+                <div class="full-cart-item">
+                  <img src="${c.img}" class="full-cart-img" alt="${c.name}">
+                  <div class="full-cart-info">
+                    <div class="full-cart-name">${c.name}</div>
+                    <div class="full-cart-unit">${c.price.toLocaleString('fr-FR')} ${c.currency} / unité</div>
+                  </div>
+                  <div class="full-cart-qty">
+                    <button class="qty-btn" onclick="chQty('${c.id}',-1)">−</button>
+                    <span class="qty-num">${c.qty}</span>
+                    <button class="qty-btn" onclick="chQty('${c.id}',1)">+</button>
+                  </div>
+                  <div class="full-cart-price">${(c.price*c.qty).toLocaleString('fr-FR')} ${c.currency}</div>
+                  <button class="remove-btn" onclick="remove('${c.id}')"><i class="fa fa-times"></i></button>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Delivery Form -->
+            <div class="delivery-form">
+              <div class="delivery-title">Informations de <span class="gold-text">Livraison</span></div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Prénom & Nom</label>
+                  <input class="form-input" id="d_name" placeholder="Votre nom complet">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Téléphone</label>
+                  <input class="form-input" id="d_phone" placeholder="+228 90 00 00 00">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Adresse de Livraison</label>
+                <input class="form-input" id="d_address" placeholder="Quartier, Rue, Numéro...">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Ville</label>
+                <input class="form-input" id="d_city" placeholder="Lomé, Kpalimé, Atakpamé...">
+              </div>
+              <div class="contact-btns">
+                <button class="btn-wa" onclick="commanderWA('${waMsg}')">
+                  <i class="fab fa-whatsapp fa-lg"></i> Finaliser via WhatsApp
+                </button>
+                <button class="btn-msg" onclick="commanderMessenger()">
+                  <i class="fab fa-facebook-messenger fa-lg"></i> Finaliser via Messenger
+                </button>
+              </div>
+              <div class="trust-badge">
+                <i class="fa fa-shield-alt"></i>
+                <span>Commande 100% sécurisée • Paiement à la livraison disponible • Notre équipe vous contacte pour confirmer</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div>
+            <div class="summary-card">
+              <div class="summary-title">Récapitulatif</div>
+              <div class="summary-row"><span>Sous-total (${cart.reduce((s,c)=>s+c.qty,0)} art.)</span><span style="color:var(--text-primary);font-weight:500">${subtotal.toLocaleString('fr-FR')} FCFA</span></div>
+              <div class="summary-row">
+                <span>Livraison</span>
+                <span style="color:${shipping===0?'var(--success)':'var(--text-primary)'};font-weight:500">
+                  ${shipping === 0 ? '<i class="fa fa-check"></i> Gratuite' : shipping.toLocaleString('fr-FR') + ' FCFA'}
+                </span>
+              </div>
+              ${shipping > 0 ? `<div style="font-size:0.72rem;color:var(--text-muted);padding:4px 0">Livraison gratuite dès 50 000 FCFA d'achats</div>` : ''}
+              <div class="summary-total">
+                <div class="total-text">Total</div>
+                <div class="total-price">${total.toLocaleString('fr-FR')} FCFA</div>
+              </div>
+
+              <div class="promo-input-wrap">
+                <input class="promo-input" placeholder="Code promo (ex: GOLD10)">
+                <button class="promo-btn">OK</button>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:0.5rem">
+                <div style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:var(--text-secondary)">
+                  <i class="fa fa-lock" style="color:var(--gold)"></i> Paiement sécurisé
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:var(--text-secondary)">
+                  <i class="fa fa-truck" style="color:var(--gold)"></i> Livraison rapide 24-48h
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:var(--text-secondary)">
+                  <i class="fa fa-redo" style="color:var(--gold)"></i> Retours sous 7 jours
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function chQty(id, d) {
+      const c = cart.find(x => x.id === id);
+      if (!c) return;
+      c.qty = Math.max(1, c.qty + d);
+      save(); render();
+    }
+
+    function remove(id) {
+      cart = cart.filter(c => c.id !== id);
+      save(); render();
+      showToast('<i class="fa fa-trash"></i> Produit retiré');
+    }
+
+    function save() { localStorage.setItem('glux_cart', JSON.stringify(cart)); }
+
+    async function commanderWA(waMsg) {
+      const name = document.getElementById('d_name')?.value || '';
+      const phone = document.getElementById('d_phone')?.value || '';
+      const address = document.getElementById('d_address')?.value || '';
+      if (!name) { showToast('<i class="fa fa-info"></i> Entrez votre nom'); return; }
+
+      // Save order to backend
+      const subtotal = cart.reduce((s,c) => s + c.price * c.qty, 0);
+      try {
+        await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customer: { name, phone, address },
+            items: cart.map(c => ({ id: c.id, name: c.name, price: c.price, qty: c.qty })),
+            total: subtotal
+          })
+        });
+      } catch(e) {}
+
+      const extraMsg = encodeURIComponent(`\n\nNom: ${name}\nTél: ${phone}\nAdresse: ${address}`);
+      window.open(`https://wa.me/22890000000?text=${waMsg}${extraMsg}`, '_blank');
+    }
+
+    function commanderMessenger() {
+      showToast('<i class="fa fa-info"></i> Redirection vers Messenger...');
+      setTimeout(() => window.open('https://m.me/boutiquegoldlux', '_blank'), 500);
+    }
+
+    function toggleTheme() {
+      const t = document.documentElement.getAttribute('data-theme');
+      const next = t === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('glux_theme', next);
+      document.getElementById('themeBtn').innerHTML = next === 'dark' ? '<i class="fa fa-sun"></i>' : '<i class="fa fa-moon"></i>';
+    }
+
+    function initTheme() {
+      const t = localStorage.getItem('glux_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeBtn').innerHTML = t === 'dark' ? '<i class="fa fa-sun"></i>' : '<i class="fa fa-moon"></i>';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerHTML = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+  </script>
+</body>
+</html>

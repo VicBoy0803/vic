@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produit — Boutique Gold & Lux</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .product-page { max-width: 1100px; margin: 0 auto; padding: 110px 2rem 5rem; }
+
+    .product-breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2.5rem;
+    }
+    .product-breadcrumb a { color: var(--text-muted); transition: var(--transition); }
+    .product-breadcrumb a:hover { color: var(--gold); }
+    .product-breadcrumb i { font-size: 0.6rem; }
+
+    .product-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+    @media (max-width: 768px) { .product-detail-grid { grid-template-columns: 1fr; } }
+
+    /* Gallery */
+    .gallery { display: flex; flex-direction: column; gap: 1rem; }
+    .main-img-wrap {
+      aspect-ratio: 1/1; border-radius: var(--radius-lg);
+      overflow: hidden; border: 1px solid var(--border); position: relative;
+    }
+    .main-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .main-img:hover { transform: scale(1.05); }
+    .gallery-badge {
+      position: absolute; top: 16px; left: 16px;
+      padding: 6px 14px; border-radius: 50px; font-size: 0.7rem;
+      font-weight: 700; text-transform: uppercase; background: var(--gold-gradient); color: #0A0A0A;
+    }
+    .thumbs-row { display: flex; gap: 10px; }
+    .thumb {
+      flex: 1; aspect-ratio: 1/1; border-radius: 10px; object-fit: cover;
+      border: 2px solid transparent; cursor: pointer; transition: var(--transition);
+    }
+    .thumb:hover, .thumb.active { border-color: var(--gold); }
+
+    /* Product Info */
+    .product-info-panel {}
+    .product-info-cat {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem;
+    }
+    .product-info-title {
+      font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700; margin-bottom: 0.75rem; line-height: 1.15;
+    }
+    .product-info-rating {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem;
+      font-size: 0.8rem;
+    }
+    .stars { color: var(--gold); letter-spacing: 2px; }
+    .rating-num { font-weight: 600; }
+    .rating-total { color: var(--text-muted); }
+    .review-link { color: var(--gold); text-decoration: underline; cursor: pointer; }
+
+    .price-section { margin-bottom: 1.5rem; }
+    .price-main {
+      font-family: var(--font-display); font-size: 2.4rem; font-weight: 700;
+      background: var(--gold-gradient); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+      line-height: 1;
+    }
+    .price-old { font-size: 1rem; color: var(--text-muted); text-decoration: line-through; margin-left: 10px; }
+    .price-save {
+      display: inline-block; margin-top: 6px;
+      padding: 3px 10px; background: rgba(46,204,113,0.15);
+      border: 1px solid rgba(46,204,113,0.3); border-radius: 50px;
+      font-size: 0.7rem; font-weight: 700; color: #2ECC71;
+    }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+    .features-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+    .feature-pill {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 14px; background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: 50px;
+      font-size: 0.75rem; color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .feature-pill:hover { border-color: var(--border-hover); color: var(--text-primary); }
+    .feature-pill i { color: var(--gold); font-size: 0.65rem; }
+
+    .stock-info {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; margin-bottom: 1.5rem;
+    }
+    .stock-dot { width: 8px; height: 8px; border-radius: 50%; background: #2ECC71; flex-shrink: 0; }
+    .stock-text { color: var(--text-secondary); }
+
+    .qty-section { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .qty-label { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); }
+    .qty-control {
+      display: flex; align-items: center; gap: 1px;
+      border: 1px solid var(--border); border-radius: 50px; overflow: hidden;
+    }
+    .qty-control button {
+      width: 40px; height: 40px; background: var(--bg-surface);
+      border: none; color: var(--text-primary); cursor: pointer;
+      font-size: 1rem; transition: var(--transition);
+    }
+    .qty-control button:hover { background: var(--gold-glow); color: var(--gold); }
+    .qty-control span { width: 44px; text-align: center; font-weight: 600; }
+
+    .cta-buttons { display: flex; flex-direction: column; gap: 0.75rem; }
+    .btn-add-cart {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 16px; background: var(--gold-gradient); border: none;
+      border-radius: 50px; cursor: pointer;
+      font-family: var(--font-body); font-size: 0.9rem; font-weight: 700;
+      letter-spacing: 0.5px; text-transform: uppercase; color: #0A0A0A;
+      transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .btn-add-cart::before {
+      content: ''; position: absolute; top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transition: left 0.5s;
+    }
+    .btn-add-cart:hover::before { left: 100%; }
+    .btn-add-cart:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,168,76,0.5); }
+
+    .btn-wa {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px; background: #25D366; border-radius: 50px; border: none;
+      color: white; font-family: var(--font-body); font-size: 0.875rem; font-weight: 700;
+      cursor: pointer; transition: var(--transition);
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,211,102,0.4); }
+
+    .delivery-info {
+      display: flex; flex-direction: column; gap: 8px; margin-top: 1rem;
+      padding: 1rem; background: var(--bg-surface); border-radius: var(--radius); border: 1px solid var(--border);
+    }
+    .delivery-row { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; color: var(--text-secondary); }
+    .delivery-row i { color: var(--gold); width: 14px; text-align: center; }
+
+    /* Reviews */
+    .reviews-section { margin-top: 4rem; }
+    .reviews-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; margin-bottom: 1.5rem; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .review-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem; transition: var(--transition);
+    }
+    .review-card:hover { border-color: var(--border-hover); }
+    .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem; }
+    .reviewer-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--gold-gradient); display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700; color: #0A0A0A; font-size: 1rem;
+    }
+    .reviewer-name { font-weight: 600; font-size: 0.875rem; }
+    .reviewer-date { font-size: 0.72rem; color: var(--text-muted); }
+    .review-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.5rem; }
+    .review-text { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark">G</div>
+      <span class="logo-text gold-text">Gold & Lux</span>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;gap:0.75rem">
+      <button class="nav-btn" onclick="toggleTheme()" id="themeBtn"><i class="fa fa-moon"></i></button>
+      <a href="index.html" class="nav-btn" style="text-decoration:none"><i class="fa fa-store"></i></a>
+      <button class="nav-btn" onclick="openCart()">
+        <i class="fa fa-shopping-bag"></i>
+        <span class="nav-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="product-page" id="productPage">
+    <div style="text-align:center;padding:4rem;color:var(--text-muted)">Chargement...</div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <div class="cart-title"><i class="fa fa-shopping-bag" style="color:var(--gold)"></i> Mon Panier <span class="cart-count-badge" id="cartCount">0</span></div>
+      <button class="close-btn" onclick="closeCart()"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span class="total-label">Total</span>
+        <span class="total-amount" id="cartTotal">0 FCFA</span>
+      </div>
+      <a href="cart.html" class="checkout-btn" style="text-decoration:none"><i class="fa fa-lock"></i> Finaliser la Commande</a>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let products = [];
+    let cart = JSON.parse(localStorage.getItem('glux_cart') || '[]');
+    let qty = 1;
+    let currentProduct = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      initTheme();
+      window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50));
+      await loadProducts();
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || (products.length ? products[0].id : null);
+      if (id) renderProduct(id);
+      else document.getElementById('productPage').innerHTML = '<div style="text-align:center;padding:4rem;color:var(--text-muted)">Produit introuvable. <a href="index.html" style="color:var(--gold)">Retour à la boutique</a></div>';
+      updateCartUI();
+    });
+
+    async function loadProducts() {
+      try {
+        const res = await fetch('/api/products');
+        products = await res.json();
+      } catch(e) {
+        products = [
+          { id:'p1', name:'Montre Prestige Or 24K', category:'Montres', price:289000, oldPrice:350000, currency:'FCFA', stock:12, badge:'Bestseller', description:'Montre de luxe plaquée or 24 carats avec bracelet en cuir véritable. Mécanisme suisse de haute précision. Étanche jusqu\'à 50m.', features:['Plaqué Or 24K','Mouvement Suisse','Étanche 50m','Cuir véritable','Garantie 2 ans'], images:['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800','https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=800'], rating:4.8, reviews:127, whatsapp:'+22890000000' }
+        ];
+      }
+    }
+
+    function renderProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      currentProduct = p;
+      const stars = '★'.repeat(Math.floor(p.rating)) + '☆'.repeat(5 - Math.floor(p.rating));
+      const savePct = p.oldPrice ? Math.round((1 - p.price/p.oldPrice)*100) : 0;
+      const mockReviews = [
+        { name:'Kofi M.', date:'10 Fév 2025', stars:5, text:'Qualité exceptionnelle ! La montre est magnifique, très bien emballée. Le service client est top. Je recommande vivement.' },
+        { name:'Amina D.', date:'8 Fév 2025', stars:5, text:'Livraison rapide et produit conforme à la description. Mon mari adore son cadeau d\'anniversaire !' },
+        { name:'Pierre K.', date:'5 Fév 2025', stars:4, text:'Très beau produit, correspond parfaitement aux photos. Seul bémol, l\'emballage extérieur était un peu abîmé mais le produit était intact.' }
+      ];
+      document.getElementById('productPage').innerHTML = `
+        <div class="product-breadcrumb">
+          <a href="index.html">Accueil</a>
+          <i class="fa fa-chevron-right"></i>
+          <a href="index.html">${p.category}</a>
+          <i class="fa fa-chevron-right"></i>
+          <span style="color:var(--text-primary)">${p.name}</span>
+        </div>
+        <div class="product-detail-grid">
+          <!-- Gallery -->
+          <div class="gallery">
+            <div class="main-img-wrap">
+              <img src="${p.images[0]}" class="main-img" id="mainImg" alt="${p.name}">
+              ${p.badge ? `<span class="gallery-badge">${p.badge}</span>` : ''}
+            </div>
+            ${p.images.length > 1 ? `<div class="thumbs-row">${p.images.map((img,i) => `<img src="${img}" class="thumb ${i===0?'active':''}" onclick="changeImg('${img}',this)" alt="">`).join('')}</div>` : ''}
+          </div>
+          <!-- Info -->
+          <div class="product-info-panel">
+            <div class="product-info-cat">${p.category}</div>
+            <h1 class="product-info-title">${p.name}</h1>
+            <div class="product-info-rating">
+              <span class="stars">${stars}</span>
+              <span class="rating-num">${p.rating}</span>
+              <span class="rating-total">(${p.reviews} avis)</span>
+            </div>
+            <div class="price-section">
+              <div>
+                <span class="price-main">${p.price.toLocaleString('fr-FR')} ${p.currency}</span>
+                ${p.oldPrice ? `<span class="price-old">${p.oldPrice.toLocaleString('fr-FR')}</span>` : ''}
+              </div>
+              ${savePct > 0 ? `<span class="price-save">Économisez ${savePct}%</span>` : ''}
+            </div>
+            <hr class="divider">
+            <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.8;margin-bottom:1.5rem">${p.description}</p>
+            <div class="features-grid">
+              ${(p.features||[]).map(f => `<span class="feature-pill"><i class="fa fa-check-circle"></i>${f}</span>`).join('')}
+            </div>
+            <div class="stock-info">
+              <div class="stock-dot"></div>
+              <span class="stock-text">En stock • <strong style="color:var(--gold)">${p.stock} unités</strong> disponibles</span>
+            </div>
+            <div class="qty-section">
+              <span class="qty-label">Qté :</span>
+              <div class="qty-control">
+                <button onclick="changeQty(-1)">−</button>
+                <span id="qtyDisplay">1</span>
+                <button onclick="changeQty(1)">+</button>
+              </div>
+            </div>
+            <div class="cta-buttons">
+              <button class="btn-add-cart" onclick="addToCart()">
+                <i class="fa fa-shopping-bag"></i> Ajouter au Panier
+              </button>
+              <a href="https://wa.me/${(p.whatsapp||'22890000000').replace(/\D/g,'')}?text=${encodeURIComponent('Bonjour ! Je suis intéressé(e) par : *'+p.name+'* à '+p.price.toLocaleString('fr-FR')+' FCFA. Pouvez-vous me donner plus d\'infos ? 🛍️')}" target="_blank" class="btn-wa">
+                <i class="fab fa-whatsapp fa-lg"></i> Commander via WhatsApp
+              </a>
+            </div>
+            <div class="delivery-info">
+              <div class="delivery-row"><i class="fa fa-truck"></i> Livraison sous 24-48h</div>
+              <div class="delivery-row"><i class="fa fa-shield-alt"></i> Produit authentifié et garanti</div>
+              <div class="delivery-row"><i class="fa fa-redo"></i> Retours sous 7 jours</div>
+              <div class="delivery-row"><i class="fa fa-phone"></i> Support disponible 24h/7</div>
+            </div>
+          </div>
+        </div>
+        <!-- Reviews -->
+        <div class="reviews-section">
+          <div class="reviews-title">Avis <span class="gold-text">Clients</span></div>
+          <div class="reviews-grid">
+            ${mockReviews.map(r => `
+              <div class="review-card">
+                <div class="review-header">
+                  <div class="reviewer-avatar">${r.name[0]}</div>
+                  <div>
+                    <div class="reviewer-name">${r.name}</div>
+                    <div class="reviewer-date">${r.date}</div>
+                  </div>
+                </div>
+                <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+                <div class="review-text">${r.text}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function changeImg(src, el) {
+      document.getElementById('mainImg').src = src;
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function changeQty(d) {
+      qty = Math.max(1, qty + d);
+      document.getElementById('qtyDisplay').textContent = qty;
+    }
+
+    function addToCart() {
+      if (!currentProduct) return;
+      const existing = cart.find(c => c.id === currentProduct.id);
+      if (existing) { existing.qty += qty; }
+      else { cart.push({ id:currentProduct.id, name:currentProduct.name, price:currentProduct.price, currency:currentProduct.currency, img:currentProduct.images[0], qty }); }
+      localStorage.setItem('glux_cart', JSON.stringify(cart));
+      updateCartUI();
+      openCart();
+      showToast(`<i class="fa fa-check"></i> ${qty}x ${currentProduct.name} ajouté${qty>1?'s':''} au panier`);
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s,c) => s+c.qty, 0);
+      const total = cart.reduce((s,c) => s+c.price*c.qty, 0);
+      document.getElementById('cartBadge').textContent = count;
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = total.toLocaleString('fr-FR') + ' FCFA';
+      const el = document.getElementById('cartItems');
+      if (!cart.length) {
+        el.innerHTML = '<div class="cart-empty"><i class="fa fa-shopping-bag"></i><p>Panier vide</p></div>';
+        return;
+      }
+      el.innerHTML = cart.map(c => `
+        <div class="cart-item">
+          <img src="${c.img}" class="cart-item-img" alt="${c.name}">
+          <div class="cart-item-info">
+            <div class="cart-item-name">${c.name}</div>
+            <div class="cart-item-price">${(c.price*c.qty).toLocaleString('fr-FR')} ${c.currency}</div>
+            <div class="qty-control" style="margin-top:4px">
+              <button class="qty-btn" onclick="cartChQty('${c.id}',-1)">−</button>
+              <span class="qty-num">${c.qty}</span>
+              <button class="qty-btn" onclick="cartChQty('${c.id}',1)">+</button>
+            </div>
+          </div>
+          <button class="cart-item-remove" onclick="cartRemove('${c.id}')"><i class="fa fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function cartChQty(id, d) { const c = cart.find(x => x.id===id); if(c) { c.qty=Math.max(1,c.qty+d); localStorage.setItem('glux_cart',JSON.stringify(cart)); updateCartUI(); } }
+    function cartRemove(id) { cart=cart.filter(x=>x.id!==id); localStorage.setItem('glux_cart',JSON.stringify(cart)); updateCartUI(); }
+    function openCart() { document.getElementById('cartSidebar').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); }
+    function closeCart() { document.getElementById('cartSidebar').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); }
+    function toggleTheme() { const t=document.documentElement.getAttribute('data-theme'); const n=t==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',n); localStorage.setItem('glux_theme',n); document.getElementById('themeBtn').innerHTML=n==='dark'?'<i class="fa fa-sun"></i>':'<i class="fa fa-moon"></i>'; }
+    function initTheme() { const t=localStorage.getItem('glux_theme')||'dark'; document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').innerHTML=t==='dark'?'<i class="fa fa-sun"></i>':'<i class="fa fa-moon"></i>'; }
+    function showToast(msg) { const t=document.getElementById('toast'); t.innerHTML=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800); }
+  </script>
+</body>
+</html>

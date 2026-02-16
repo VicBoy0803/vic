@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ORD-1700000001",
+    "date": "2025-02-10T10:30:00.000Z",
+    "status": "confirmed",
+    "customer": { "name": "Kofi Mensah", "phone": "+228 91 23 45 67", "address": "Lomé, Tokoin, Rue 15" },
+    "items": [{ "id": "p1", "name": "Montre Prestige Or 24K", "price": 289000, "qty": 1 }],
+    "total": 289000
+  },
+  {
+    "id": "ORD-1700000002",
+    "date": "2025-02-11T14:15:00.000Z",
+    "status": "pending",
+    "customer": { "name": "Amina Diallo", "phone": "+228 99 87 65 43", "address": "Lomé, Bè, Quartier 4" },
+    "items": [{ "id": "p2", "name": "Parfum Oud Royal", "price": 45000, "qty": 2 }],
+    "total": 90000
+  },
+  {
+    "id": "ORD-1700000003",
+    "date": "2025-02-12T09:00:00.000Z",
+    "status": "shipped",
+    "customer": { "name": "Jean-Pierre Koffi", "phone": "+228 93 44 55 66", "address": "Kpalimé, Centre-ville" },
+    "items": [{ "id": "p4", "name": "Collier Diamant Éternel", "price": 195000, "qty": 1 }],
+    "total": 195000
+  }
+]

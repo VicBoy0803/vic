@@ -1,0 +1,71 @@
+{
+  "promoBanner": "✨ LIVRAISON GRATUITE dès 50 000 FCFA • CODE: GOLD10 pour -10% sur votre première commande",
+  "heroSlides": [
+    {
+      "id": "s1",
+      "tag": "Nouvelle Collection 2025",
+      "title": "L'Excellence Redéfinie",
+      "subtitle": "Découvrez notre collection exclusive de montres et bijoux en or 24 carats.",
+      "image": "https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=1600",
+      "btnLabel": "Découvrir",
+      "btnCategory": ""
+    },
+    {
+      "id": "s2",
+      "tag": "Offres Limitées",
+      "title": "Parfums d'Exception",
+      "subtitle": "Plongez dans les fragrances les plus rares d'Orient.",
+      "image": "https://images.unsplash.com/photo-1560343090-f0409e92791a?w=1600",
+      "btnLabel": "Voir la Collection",
+      "btnCategory": "Parfums"
+    },
+    {
+      "id": "s3",
+      "tag": "Promotions Exclusives",
+      "title": "Maroquinerie Prestige",
+      "subtitle": "Sacs, ceintures et accessoires en cuirs précieux ornés de ferrures dorées.",
+      "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600",
+      "btnLabel": "Shopper Maintenant",
+      "btnCategory": "Maroquinerie"
+    }
+  ],
+  "whatsapp": "+22890000000",
+  "messenger": "m.me/boutiquegoldlux",
+  "shopName": "Boutique Gold & Lux",
+  "shopTagline": "Luxe, Authenticité, Excellence",
+  "freeShippingThreshold": 50000,
+  "shippingCost": 3500,
+  "logoLetter": "G",
+  "logoImage": "",
+  "logoFont": "Cormorant Garamond",
+  "tiktok": "",
+  "categories": [
+    {
+      "name": "Montres",
+      "icon": "⌚"
+    },
+    {
+      "name": "Parfums",
+      "icon": "🌸"
+    },
+    {
+      "name": "Maroquinerie",
+      "icon": "👜"
+    },
+    {
+      "name": "Bijoux",
+      "icon": "💎"
+    },
+    {
+      "name": "Accessoires",
+      "icon": "🕶️"
+    }
+  ],
+  "instagram": "",
+  "adminCode": "admin1234",
+  "accentColor": "#C9A84C",
+  "darkBg": "#0A0A0A",
+  "lightBg": "#F8F5EF",
+  "bgImage": "",
+  "bgOpacity": 0.3
+}
